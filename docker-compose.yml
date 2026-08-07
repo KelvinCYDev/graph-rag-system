@@ -41,15 +41,7 @@ services:
         condition: service_healthy
       chromadb:
         condition: service_started
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: graph-rag-frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
+
 volumes:
   neo4j_data:
   chroma_data:

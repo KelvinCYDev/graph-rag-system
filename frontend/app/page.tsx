@@ -128,7 +128,6 @@ export default function Home() {
 
     setLoading(false);
   };
-
   // Load graph data
   const loadGraph = async () => {
     setLoading(true);
@@ -179,7 +178,7 @@ export default function Home() {
           Graph RAG System
         </h1>
         <p className="text-gray-400 text-base">
-          Knowledge Graph + Vector Search for Mining & Engineering Documents
+          Knowledge Graph + Vector Search for Documents
         </p>
       </header>
 
@@ -208,16 +207,6 @@ export default function Home() {
         >
           View Graph ({graphData.nodes.length} nodes)
         </button>
-        <button
-          className={`px-5 py-2.5 rounded-lg cursor-pointer font-normal transition-colors ${
-            activeTab === "ask"
-              ? "bg-sky-400 text-slate-900 font-bold"
-              : "text-gray-400 hover:text-gray-200"
-          }`}
-          onClick={() => setActiveTab("ask")}
-        >
-          Ask Questions
-        </button>
       </div>
 
       {/* Upload Tab */}
@@ -228,7 +217,7 @@ export default function Home() {
           </h2>
           <p className="text-gray-400 mb-4">
             Upload PDF, DOCX, XLSX, or TXT files. The system will extract
-            entities and relationships using your local LLM model.
+            entities and relationships using your LLM model.
           </p>
 
           <div
@@ -449,47 +438,6 @@ export default function Home() {
               </div>
             )}
           </div>
-        </div>
-      )}
-
-      {/* Ask Tab */}
-      {activeTab === "ask" && (
-        <div className="bg-slate-800 rounded-xl p-6 mb-5 border border-slate-700">
-          <h2 className="text-xl font-bold mb-4 text-gray-100">
-            Ask Questions
-          </h2>
-          <p className="text-gray-400 mb-4">
-            Ask questions about your uploaded documents. The system uses both
-            vector search (ChromaDB) and knowledge graph (Neo4j) to provide
-            comprehensive answers.
-          </p>
-
-          <input
-            type="text"
-            placeholder="e.g., What equipment is used in open-pit mining?"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            className="w-full p-3 bg-slate-900 border border-slate-600 rounded-lg text-gray-100 text-base"
-          />
-
-          <button
-            className={`w-full mt-3 px-6 py-2.5 bg-sky-400 text-slate-900 rounded-lg font-bold cursor-pointer ${
-              loading || !question.trim()
-                ? "opacity-50 cursor-not-allowed"
-                : "hover:bg-sky-300"
-            }`}
-            onClick={handleAskQuestion}
-            disabled={loading || !question.trim()}
-          >
-            {loading ? "Searching..." : "Ask Question"}
-          </button>
-
-          {answer && (
-            <div className="bg-slate-900 rounded-lg p-4 mt-4 whitespace-pre-wrap leading-relaxed">
-              <h3 className="text-sky-400 mb-3 font-bold">Answer:</h3>
-              {answer}
-            </div>
-          )}
         </div>
       )}
 
