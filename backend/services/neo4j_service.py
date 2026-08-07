@@ -157,6 +157,28 @@ def get_graph_data(limit=100):
 
         return {"nodes": list(nodes.values()), "relationships": relationships}
 
+
+def search_entities(search_term, limit=20):
+    """Search entities by name or type."""
+    drv = get_driver()
+    with drv.session() as session:
+        result = session.run(
+            """MATCH (e:Entity)
+               WHERE e.name =~ ('.*' + $term + '.*') OR e.type =~ ('.*' + $term + '.*')
+               RETURN e LIMIT $limit""",
+            term=search_term,
+            limit=limit
+        )
+        return [
+            {
+                "id": dict(r["e"])["id"],
+                "name": dict(r["e"]).get("name", ""),
+                "type": dict(r["e"]).get("type", ""),
+                "description": dict(r["e"]).get("description", "")
+            } for r in result
+        ]
+    
+
 def clear_all():
     """Delete all nodes and relationships from Neo4j."""
     drv = get_driver()

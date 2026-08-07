@@ -128,3 +128,23 @@ def extract_entities_and_relationships(text, doc_id):
         logger.error(f"Failed to parse LLM response as JSON: {str(e)}")
         logger.debug(f"Response that failed to parse: {response[:500]}")
         return {"entities": [], "relationships": []}
+
+
+def answer_question(question, context_docs, graph_context):
+    """Answer a question using retrieved context from both vector store and graph."""
+
+    system_prompt = (
+        "You are an AI assistant specializing in mining, engineering, and industrial operations. "
+        "Answer the user's question based on the provided context from documents and knowledge graph.\n\n"
+        "Knowledge Graph Context:\n" + graph_context + "\n\n"
+        "If the answer is not in the context, say so clearly. Do not make up information."
+    )
+
+    docs_context = "\n\n".join(
+        [f"Document {i+1}: {doc[0][:500]}" for i, doc in enumerate(context_docs[:3])]
+    )
+
+    prompt = f"Question: {question}\n\nRelevant Document Context:\n{docs_context}\n\n" \
+             "Use the information above to answer the question. Be specific and cite sources when possible."
+
+    return call_llm(prompt, system_prompt=system_prompt, max_tokens=1024)

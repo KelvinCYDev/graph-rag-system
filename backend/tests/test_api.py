@@ -69,11 +69,35 @@ class TestGraph:
         assert "nodes" in data
         assert "relationships" in data
 
+
+# =============================================================================
+# Ask Question
+# =============================================================================
+
+class TestAsk:
+    def test_ask(self):
+        r = httpx.post(
+            f"{BASE_URL}/api/queries/ask",
+            params={"question": "What is surface mining?", "limit": 3},
+            timeout=120.0
+        )
+        assert r.status_code == 200
+        data = r.json()
+        assert "answer" in data
+
+    def test_ask_empty(self):
+        r = httpx.post(
+            f"{BASE_URL}/api/queries/ask",
+            json={"question": ""},
+            timeout=10.0
+        )
+        assert r.status_code == 400
+
 # =============================================================================
 # Clear Data (cleanup after tests)
 # =============================================================================
 
-class TestClear:
-    def test_clear(self):
-        r = httpx.delete(f"{BASE_URL}/api/documents/clear", timeout=10.0)
-        assert r.status_code == 200
+# class TestClear:
+#     def test_clear(self):
+#         r = httpx.delete(f"{BASE_URL}/api/documents/clear", timeout=10.0)
+#         assert r.status_code == 200

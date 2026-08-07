@@ -12,9 +12,11 @@ app.add_middleware(
 )
 
 # Import routers
-from routers import documents
+from routers import documents, queries
 
 app.include_router(documents.router, prefix="/api/documents", tags=["documents"])
+app.include_router(queries.router, prefix="/api/queries", tags=["queries"])
+
 
 @app.get("/health")
 async def health_check():

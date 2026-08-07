@@ -1,4 +1,5 @@
 import chromadb
+from chromadb.config import Settings
 from config import CHROMA_HOST, CHROMA_PORT
 import logging
 
@@ -18,7 +19,7 @@ def get_client():
     for attempt in range(30):
         try:
             logger.debug(f"Attempting to connect to ChromaDB {CHROMA_HOST}:{CHROMA_PORT} (attempt {attempt + 1}/30)...")
-            client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
+            client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT, settings=Settings(anonymized_telemetry=False))
             # Verify connection by getting collections
             client.list_collections()
             logger.debug("Successfully connected to ChromaDB")
@@ -102,7 +103,33 @@ def add_document_embedding(text, doc_id, metadata=None):
     except Exception as e:
         logger.error(f"Failed to add chunk to ChromaDB: {str(e)}")
         raise
-    
+
+
+def search_similar(query, limit=5):
+    """Search for similar documents using vector similarity."""
+    logger.debug(f"Searching ChromaDB for query: '{query[:50]}...' (limit: {limit})")
+    collection = get_or_create_collection()
+
+    query_embedding = _get_embedding(query)
+
+    try:
+        results = collection.query(
+            query_embeddings=[query_embedding],
+            n_results=limit,
+            include=["documents", "metadatas"]
+        )
+
+        result_list = list(zip(
+            results["documents"][0],
+            results["metadatas"][0]
+        ))
+        logger.debug(f"Found {len(result_list)} similar documents")
+        return result_list
+    except Exception as e:
+        logger.error(f"Error searching ChromaDB: {str(e)}")
+        return []
+        
+        
 def clear_all():
     """Delete the entire ChromaDB collection."""
     try:
