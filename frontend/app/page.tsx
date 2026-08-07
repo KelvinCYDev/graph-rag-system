@@ -179,7 +179,7 @@ export default function Home() {
           Graph RAG System
         </h1>
         <p className="text-gray-400 text-base">
-          Knowledge Graph + Vector Search for Documents
+          Knowledge Graph + Vector Search for Mining & Engineering Documents
         </p>
       </header>
 
