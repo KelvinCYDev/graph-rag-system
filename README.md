@@ -1,6 +1,6 @@
 # Graph RAG System
 
-![Home Page](asset/home.png)
+![Home Page](asset/home.jpg)
 
 A full-stack application that combines **Knowledge Graphs** (Neo4j) with **Vector Search** (ChromaDB) for intelligent document question answering. Built to showcase skills relevant to AI Developer roles involving LLMs, RAG systems, and knowledge-based platforms.
 
@@ -46,6 +46,14 @@ A full-stack application that combines **Knowledge Graphs** (Neo4j) with **Vecto
 | Vector Store     | ChromaDB                    |
 | LLM Inference    | LLM (OpenAI-compatible API) |
 | Containerization | Docker, Docker Compose      |
+
+## Screenshots
+
+![Upload Receipt](asset/uploaded.jpg)
+![Graph View 1](asset/graph.jpg)
+![Graph View 2](asset/graph1.jpg)
+![Graph View 3](asset/graph2.jpg)
+![Ask Question](asset/ask.jpg)
 
 ## Quick Start
 
