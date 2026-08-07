@@ -36,6 +36,17 @@ A full-stack application that combines **Knowledge Graphs** (Neo4j) with **Vecto
    - Graph search finds related entities in Neo4j
    - The LLM combines both contexts to generate a comprehensive answer
 
+## Tech Stack
+
+| Component        | Technology                  |
+| ---------------- | --------------------------- |
+| Frontend         | Next JS                     |
+| Backend          | FastAPI (Python), Uvicorn   |
+| Graph Database   | Neo4j                       |
+| Vector Store     | ChromaDB                    |
+| LLM Inference    | LLM (OpenAI-compatible API) |
+| Containerization | Docker, Docker Compose      |
+
 ## Quick Start
 
 ### Prerequisites
@@ -76,20 +87,39 @@ Copy the example environment file .env.sample and adjust as needed
 
 - `POST /api/queries/ask?question=...` - Ask a question (uses both vector + graph)
 
-## Sample Data
+## Testing
 
-The project includes sample documents in `backend/data/`.
+Run the backend API tests with pytest:
 
-## Tech Stack
+```bash
+# From project root, with backend services running (Docker Compose)
+cd backend
+python -m pytest tests/test_api.py -v
+```
 
-| Component        | Technology                  |
-| ---------------- | --------------------------- |
-| Frontend         | Next JS                     |
-| Backend          | FastAPI (Python), Uvicorn   |
-| Graph Database   | Neo4j                       |
-| Vector Store     | ChromaDB                    |
-| LLM Inference    | LLM (OpenAI-compatible API) |
-| Containerization | Docker, Docker Compose      |
+### What the tests cover
+
+| Test Class   | Tests | Description                                                          |
+| ------------ | ----- | -------------------------------------------------------------------- |
+| `TestHealth` | 1     | Health check endpoint (`/health`)                                    |
+| `TestUpload` | 3     | Upload TXT file, unsupported type rejection, missing file validation |
+| `TestGraph`  | 1     | Graph data retrieval (`/api/documents/graph`)                        |
+| `TestAsk`    | 2     | Ask a question, empty question rejection                             |
+
+### Prerequisites for testing
+
+- Backend API running at `http://localhost:8001` (start with `docker compose up`)
+- Sample data file present at `backend/data/mining_equipment.txt`
+
+### Running a single test
+
+```bash
+python -m pytest tests/test_api.py::TestUpload::test_upload_txt -v
+```
+
+### Cleanup after tests
+
+The clear data test is commented out by default. Uncomment `TestClear` in the test file if you want to reset Neo4j and ChromaDB after running tests.
 
 ## License
 
