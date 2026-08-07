@@ -1,0 +1,30 @@
+services:
+  neo4j:
+    image: neo4j:5.16
+    container_name: graph-rag-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    env_file:
+      - .env.neo4j
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "neo4j status || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  chromadb:
+    image: chromadb/chroma:0.5.18
+    container_name: graph-rag-chroma
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.chroma
+    volumes:
+      - chroma_data:/chroma/chroma
+
+volumes:
+  neo4j_data:
+  chroma_data:
