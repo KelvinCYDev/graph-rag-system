@@ -60,8 +60,11 @@ A full-stack application that combines **Knowledge Graphs** (Neo4j) with **Vecto
 ### Prerequisites
 
 - **Docker** and **Docker Compose** installed
-- **LLM** with an embedding model loaded (e.g., `nomic-embed-text`) and a chat model
-- LLM API access
+- **LLM** API with an embedding model loaded (e.g., `nomic-embed-text`) and a chat model
+
+### Configuration
+
+Copy the example environment file .env.sample and adjust as needed
 
 ### Running with Docker Compose
 
@@ -78,10 +81,6 @@ docker compose up --build
 # Backend API: http://localhost:8001
 # Neo4j Browser: http://localhost:7474
 ```
-
-### Configuration
-
-Copy the example environment file .env.sample and adjust as needed
 
 ## API Endpoints
 
