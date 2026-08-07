@@ -56,3 +56,15 @@ class TestUpload:
         """Upload without a file."""
         r = httpx.post(f"{BASE_URL}/api/documents/upload", timeout=10.0)
         assert r.status_code == 422
+
+# =============================================================================
+# Graph Data
+# =============================================================================
+
+class TestGraph:
+    def test_graph(self):
+        r = httpx.get(f"{BASE_URL}/api/documents/graph", timeout=10.0)
+        assert r.status_code == 200
+        data = r.json()
+        assert "nodes" in data
+        assert "relationships" in data

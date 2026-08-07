@@ -196,3 +196,12 @@ async def upload_document(file: UploadFile = File(...)):
         "chunks_indexed": len(chunks),
         "full_text_length": len(full_text)
     }
+
+
+@router.get("/graph")
+async def get_graph(limit: int = 100):
+    """Get graph data for visualization."""
+    try:
+        return neo4j_service.get_graph_data(limit)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

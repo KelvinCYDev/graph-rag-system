@@ -111,3 +111,48 @@ def add_document(filename, doc_type, content_preview="", file_path=""):
             path=file_path
         )
         return result.single()
+
+def get_graph_data(limit=100):
+    """Get graph data for visualization."""
+    drv = get_driver()
+    with drv.session() as session:
+        # Get all entities (including isolated ones without relationships)
+        result = session.run(
+            """MATCH (e:Entity)
+               RETURN e LIMIT $limit""",
+            limit=limit
+        )
+
+        nodes = {}
+        for record in result:
+            node = record["e"]
+            node_id = dict(node)["id"]
+            if node_id not in nodes:
+                nodes[node_id] = {
+                    "id": node_id,
+                    "name": dict(node).get("name", ""),
+                    "type": dict(node).get("type", "Unknown"),
+                    "description": dict(node).get("description", "")
+                }
+
+        # Get all relationships
+        rel_result = session.run(
+            """MATCH path = (a:Entity)-[r]->(b:Entity)
+               RETURN a, r, b LIMIT $limit""",
+            limit=limit
+        )
+
+        relationships = []
+        for record in rel_result:
+            a = dict(record["a"])
+            b = dict(record["b"])
+            rel = record["r"]
+            relationships.append({
+                "id": f"{a['id']}-->{b['id']}",
+                "source": a["id"],
+                "target": b["id"],
+                "type": rel.type,
+                "description": dict(rel).get("description", "")
+            })
+
+        return {"nodes": list(nodes.values()), "relationships": relationships}
