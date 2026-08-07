@@ -102,3 +102,14 @@ def add_document_embedding(text, doc_id, metadata=None):
     except Exception as e:
         logger.error(f"Failed to add chunk to ChromaDB: {str(e)}")
         raise
+    
+def clear_all():
+    """Delete the entire ChromaDB collection."""
+    try:
+        client = get_client()
+        # Delete the default "documents" collection and recreate it
+        client.delete_collection("documents")
+        logger.info("ChromaDB 'documents' collection deleted")
+    except Exception as e:
+        logger.error(f"Error clearing ChromaDB: {str(e)}")
+        raise

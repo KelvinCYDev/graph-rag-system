@@ -68,3 +68,12 @@ class TestGraph:
         data = r.json()
         assert "nodes" in data
         assert "relationships" in data
+
+# =============================================================================
+# Clear Data (cleanup after tests)
+# =============================================================================
+
+class TestClear:
+    def test_clear(self):
+        r = httpx.delete(f"{BASE_URL}/api/documents/clear", timeout=10.0)
+        assert r.status_code == 200

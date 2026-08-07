@@ -205,3 +205,13 @@ async def get_graph(limit: int = 100):
         return neo4j_service.get_graph_data(limit)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+@router.delete("/clear")
+async def clear_all_data():
+    """Clear all data from Neo4j and ChromaDB."""
+    try:
+        neo4j_service.clear_all()
+        chroma_service.clear_all()
+        return {"status": "success", "message": "All data cleared from Neo4j and ChromaDB"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

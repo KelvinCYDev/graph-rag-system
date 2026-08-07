@@ -156,3 +156,13 @@ def get_graph_data(limit=100):
             })
 
         return {"nodes": list(nodes.values()), "relationships": relationships}
+
+def clear_all():
+    """Delete all nodes and relationships from Neo4j."""
+    drv = get_driver()
+    with drv.session() as session:
+        # Delete all relationships first (can't delete nodes with relationships)
+        session.run("MATCH ()-[r]->() DELETE r")
+        # Delete all remaining nodes (Entity and Document)
+        session.run("MATCH (n) DELETE n")
+    # Neo4j database cleared silently
